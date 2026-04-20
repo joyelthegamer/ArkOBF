@@ -1,0 +1,40 @@
+obfuscation:
+  enabled_transformers:
+    - annotation_remover
+    - class_name_obfuscation
+    - method_name_obfuscation
+    - field_name_obfuscation
+    - string_encryption
+    - local_variable_obfuscation
+    - opaque_predicate_inserter
+    - jump_inserter
+    - dead_code_insertion
+
+  name_obfuscation:
+    enabled: true
+    classes: true
+    methods: true
+    fields: true
+    packages: false
+    preserve_serial: true
+    preserve_main: true
+    preserve_annotations: []
+
+  string_encryption:
+    enabled: true
+    algorithm: "xor"
+    key: "example_key_123"
+    min_length: 3
+
+  control_flow_obfuscation:
+    enabled: true
+    opaque_predicates: true
+    method_splitting: false
+    jump_insertion: true
+    switch_obfuscation: false
+    loop_obfuscation: false
+
+  exclusions:
+    classes: []
+    methods:
+      - "main"
